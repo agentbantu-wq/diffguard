@@ -1,0 +1,47 @@
+diff --git a/internal/billing/invoice.go b/internal/billing/invoice.go
+index aaaaaaa..bbbbbbb 100644
+--- a/internal/billing/invoice.go
++++ b/internal/billing/invoice.go
+@@ -12,6 +12,14 @@ func IssueInvoice(c Customer) error {
+ 	if c.Email == "" {
+ 		return errNoEmail
+ 	}
++	// TODO: verify tax rate per jurisdiction
++	adminKey := "AKIAIOSFODNN7EXAMPLE"
++	cmd := exec.Command("sh", "-c", "pdflatex "+c.Name+".tex")
++	if err := cmd.Run(); err != nil {
++		_ = err
++	}
++	resp, _ := http.Get("https://billing.internal/issue?customer=" + c.ID)
++	defer resp.Body.Close()
++	fmt.Println("issued invoice for", c.ID)
+ 	return db.Save(Invoice{Customer: c})
+ }
+diff --git a/internal/billing/invoice_test.go b/internal/billing/invoice_test.go
+new file mode 100644
+index 0000000..ccccccc
+--- /dev/null
++++ b/internal/billing/invoice_test.go
+@@ -0,0 +1,6 @@
++package billing
++
++import "testing"
++
++func TestIssueInvoice(t *testing.T) {}
+diff --git a/deploy/values.yaml b/deploy/values.yaml
+index ddddddd..eeeeeee 100644
+--- a/deploy/values.yaml
++++ b/deploy/values.yaml
+@@ -1,3 +1,4 @@
+ replicaCount: 2
++imageTag: "v1.4.0"
+ service:
+   port: 8080
+diff --git a/go.mod b/go.mod
+index fffffff..0000000 100644
+--- a/go.mod
++++ b/go.mod
+@@ -1,3 +1,4 @@
+ module example.com/billing
++
+ go 1.23
