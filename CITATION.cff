@@ -1,0 +1,23 @@
+# CITATION.cff for diffguard — commit at the repo root as CITATION.cff
+cff-version: 1.2.0
+title: diffguard
+message: "If you use this software, please cite it as below."
+version: 0.1.0
+date-released: 2026-11-28
+authors:
+  - family-names: Sampathi
+    given-names: Shiva
+repository-code: https://github.com/agentbantu-wq/diffguard
+license: MIT
+abstract: >-
+  Review a git diff the way a human signs off on AI-generated code. A Go
+  CLI that groups every changed file by intent, flags risky patterns and
+  behavior changes that shipped without a test, and prints a sign-off
+  checklist a reviewer can actually work through. Deterministic and
+  local-only: no LLM, no network, no test execution.
+keywords:
+  - code-review
+  - ai-generated-code
+  - git
+  - go
+  - site-reliability-engineering
