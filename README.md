@@ -131,3 +131,15 @@ exactly where to look before you sign.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Citation
+
+If you use diffguard in your work, please cite it using the metadata in [CITATION.cff](CITATION.cff) — GitHub's "Cite this repository" button uses the same file. Author: Shiva Sampathi.
+
+## Related tools
+
+Part of a small set of deterministic, local-first reliability tools by the same author:
+
+- [testpick](https://github.com/agentbantu-wq/testpick) — run only the tests your change can actually affect (CI test selection by import graph)
+- [code-relay](https://github.com/agentbantu-wq/code-relay) — AI SRE reliability reviewer for code changes (error budgets, SLO and paging risk)
+- [promptlint](https://github.com/agentbantu-wq/promptlint) — scan a repo for hidden instructions aimed at AI agents
